@@ -36,6 +36,19 @@ Exemple d'utilisation en ligne de commande (CLI) :
 
 ---
 
+## Options de validation par défaut
+
+Les seuils du standard sont déclarés dans la propriété `defaultOptions` du `files.json` de chaque modèle (`cnig_PPR_v1.0_geopackage` et `cnig_PPR_v1.0_shapefile`). Le validateur ([validator-cli](https://github.com/IGNF/validator) ≥ 4.7.5) les applique quand l'option correspondante n'est pas donnée en ligne de commande :
+
+| Option | Valeur | Standard |
+|---|---|---|
+| `complexity-tolerance` | `[[50000, 500, 500, 0.1, 50000], [200000, 1000, 1000, 1, 50000]]` | [Complexité des géométries](https://github.com/cnigfr/Geostandards-risques-ppr/blob/master/standard/Document.md#complexit%C3%A9-des-g%C3%A9om%C3%A9tries) : sommets 50 000 / 200 000, parties et anneaux 500 / 1 000, densité 1 point tous les 10 m / 10 points tous les 10 m |
+| `min-size-tolerance` | `[[-1, -1, -1], [1, 1, 25]]` | Micro-géométries : rejet d'un polygone de périmètre < 1 m ou d'aire < 25 m², d'un linéaire de longueur < 1 m (pas de seuil d'avertissement) |
+
+Une option donnée en ligne de commande est prioritaire (`--complexity-tolerance`, `--min-size-tolerance`). Un validateur plus ancien ignore `defaultOptions`.
+
+---
+
 ## Organisation du dépôt
 
 ```

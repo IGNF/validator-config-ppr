@@ -2,6 +2,10 @@
   "name": "cnig_PPR_v1.0 GeoPackage",
   "title": "Geostandard Risques PPR v1.0 Format GeoPackage",
   "description": "Validation du Standard CNIG PPR v1.0 livraison au format GeoPackage : https://cnig.gouv.fr/IMG/pdf/geostandards-risques-ppr-v1_0.pdf",
+  "defaultOptions": {
+    "complexity-tolerance": "[[50000, 500, 500, 0.1, 50000], [200000, 1000, 1000, 1, 50000]]",
+    "min-size-tolerance": "[[-1, -1, -1], [1, 1, 25]]"
+  },
   "files": [
     {
       "name": "GEOPACKAGE",
